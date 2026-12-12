@@ -15,8 +15,8 @@ class CreateBedAllotmentsTable extends Migration
     {
         Schema::create('bed_allotments', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('bed_id');
-            $table->integer('patient_id');
+            $table->unsignedBigInteger('bed_id');
+            $table->unsignedBigInteger('patient_id');
             $table->date('start_date');
             $table->time('start_time');
             $table->date('end_date');

@@ -3,9 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class LapReport extends Model
 {
+    use HasFactory;
+    
     protected $fillable = [
         'date','time','patient_id','doctor_id','template_id','report'
     ];

@@ -1,17 +1,29 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\LapReport;
-use Faker\Generator as Faker;
+use App\User;
+use App\LapTemplate;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(LapReport::class, function (Faker $faker) {
-    return [
-        'date' => $faker->date(),
-        'time' => $faker->time(),
-        'patient_id' => $faker->numberBetween(1,10),
-        'doctor_id' => $faker->numberBetween(1,10),
-        'template_id' => $faker->numberBetween(1,10),
-        'report' => $faker->text,
-    ];
-});
+class LapReportFactory extends Factory
+{
+    protected $model = LapReport::class;
+
+    public function definition()
+    {
+        return [
+            'date' => $this->faker->date(),
+            'time' => $this->faker->time(),
+            'patient_id' => User::where('type', 'patient')
+                ->inRandomOrder()
+                ->value('id'),
+            'doctor_id' => User::where('type', 'doctor')
+                ->inRandomOrder()
+                ->value('id'),
+            'template_id' => LapTemplate::inRandomOrder()->value('id'),
+            'report' => $this->faker->text,
+        ];
+    }
+}

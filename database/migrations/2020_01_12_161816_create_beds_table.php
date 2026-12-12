@@ -15,7 +15,7 @@ class CreateBedsTable extends Migration
     {
         Schema::create('beds', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('department_id');
+            $table->unsignedBigInteger('department_id');
             $table->string('code');
             $table->string('status');
             $table->string('notes');

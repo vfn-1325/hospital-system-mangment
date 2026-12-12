@@ -1,13 +1,19 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\LapTemplate;
-use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(LapTemplate::class, function (Faker $faker) {
-    return [
-        'name' => $faker->name,
-        'template' => $faker->text,
-    ];
-});
+class LapTemplateFactory extends Factory
+{
+    protected $model = LapTemplate::class;
+
+    public function definition()
+    {
+        return [
+            'name' => $this->faker->name,
+            'template' => $this->faker->text,
+        ];
+    }
+}

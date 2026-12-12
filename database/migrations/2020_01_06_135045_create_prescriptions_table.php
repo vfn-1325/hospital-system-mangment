@@ -15,8 +15,8 @@ class CreatePrescriptionsTable extends Migration
     {
         Schema::create('prescriptions', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('doctor_id');
-            $table->integer('patient_id');
+            $table->unsignedBigInteger('doctor_id');
+            $table->unsignedBigInteger('patient_id');
             $table->string('blood_pressure')->nullable();
             $table->string('diabetes')->nullable();
             $table->string('symptoms');

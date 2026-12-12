@@ -1,21 +1,26 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Appointment;
-use Faker\Generator as Faker;
-use \Illuminate\Support\Arr;
+use App\User;
+use App\Department;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Appointment::class, function (Faker $faker) {
-    $array = ['confirmed','pending'];
+class AppointmentFactory extends Factory
+{
+    protected $model = Appointment::class;
 
-    return [
-        'patient_id' => $faker->numberBetween(1,10),
-        'doctor_id' => $faker->numberBetween(1,10),
-        'department_id' => $faker->numberBetween(1,10),
-        'date' => $faker->dateTimeBetween('-1 years','+1 years'),
-        'time' => $faker->time(),
-        'status' => Arr::random($array),
-        'notes' => $faker->sentence,
-    ];
-});
+    public function definition()
+    {
+        return [
+            'patient_id' => User::where('type', 'patient')->inRandomOrder()->value('id'),
+            'doctor_id' => User::where('type', 'doctor')->inRandomOrder()->value('id'),
+            'department_id' => Department::inRandomOrder()->value('id'),
+            'date' => $this->faker->dateTimeBetween('-1 years', '+1 years')->format('Y-m-d'),
+            'time' => $this->faker->time(),
+            'status' => $this->faker->randomElement(['confirmed', 'pending']),
+            'notes' => $this->faker->sentence,
+        ];
+    }
+}

@@ -1,12 +1,18 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Donor;
-use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Donor::class, function (Faker $faker) {
-    return [
-        //
-    ];
-});
+class DonorFactory extends Factory
+{
+    protected $model = Donor::class;
+
+    public function definition()
+    {
+        return [
+            // Tidak ada kolom tambahan yang perlu diisi.
+        ];
+    }
+}

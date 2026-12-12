@@ -15,7 +15,7 @@ class CreateCaseHistoriesTable extends Migration
     {
         Schema::create('case_histories', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('patient_id');
+            $table->unsignedBigInteger('patient_id');
             $table->date('date');
             $table->string('title');
             $table->string('food_allergies')->nullable();

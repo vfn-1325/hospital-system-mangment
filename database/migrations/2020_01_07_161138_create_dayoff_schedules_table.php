@@ -16,7 +16,7 @@ class CreateDayoffSchedulesTable extends Migration
         Schema::create('dayoff_schedules', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->date('date');
-            $table->integer('user_id');
+            $table->unsignedBigInteger('user_id');
             $table->timestamps();
         });
     }

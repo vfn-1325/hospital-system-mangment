@@ -149,7 +149,7 @@
                     <div id="kt_header_menu" class="kt-header-menu kt-header-menu-mobile  kt-header-menu--layout-tab ">
                         <ul class="kt-menu__nav ">
                             <li class="kt-menu__item " aria-haspopup="true"><a
-                                    href="{{url('/adminpanel')}}"
+                                    href="{{ route('admin-dashboard') }}"
                                     class="kt-menu__link "><span
                                         class="kt-menu__link-text">Dashboard</span></a></li>
                             <li class="kt-menu__item  kt-menu__item--submenu kt-menu__item--rel"

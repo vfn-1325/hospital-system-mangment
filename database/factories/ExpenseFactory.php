@@ -1,15 +1,20 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Expense;
-use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Expense::class, function (Faker $faker) {
-    return [
-        'name' => $faker->sentence,
-        'amount' => $faker->randomFloat(null,1,5000),
-        'note' => $faker->sentence,
+class ExpenseFactory extends Factory
+{
+    protected $model = Expense::class;
 
-    ];
-});
+    public function definition()
+    {
+        return [
+            'name' => $this->faker->sentence,
+            'amount' => $this->faker->randomFloat(2, 1, 5000),
+            'note' => $this->faker->sentence,
+        ];
+    }
+}

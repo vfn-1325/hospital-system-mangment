@@ -17,9 +17,9 @@ class CreateLapReportsTable extends Migration
             $table->bigIncrements('id');
             $table->date('date');
             $table->time('time');
-            $table->integer('patient_id');
-            $table->integer('doctor_id');
-            $table->integer('template_id');
+            $table->unsignedBigInteger('patient_id');
+            $table->unsignedBigInteger('doctor_id');
+            $table->unsignedBigInteger('template_id');
             $table->text('report');
             $table->timestamps();
         });

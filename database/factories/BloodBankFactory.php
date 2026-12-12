@@ -1,12 +1,18 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\BloodBank;
-use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(BloodBank::class, function (Faker $faker) {
-    return [
-        //
-    ];
-});
+class BloodBankFactory extends Factory
+{
+    protected $model = BloodBank::class;
+
+    public function definition()
+    {
+        return [
+            // Tidak ada kolom tambahan yang perlu diisi.
+        ];
+    }
+}

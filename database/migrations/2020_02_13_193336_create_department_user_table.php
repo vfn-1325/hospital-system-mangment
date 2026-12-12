@@ -15,8 +15,8 @@ class CreateDepartmentUserTable extends Migration
     {
         Schema::create('department_user', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('department_id');
-            $table->integer('user_id');
+            $table->unsignedBigInteger('department_id');
+            $table->unsignedBigInteger('user_id');
             $table->timestamps();
         });
     }

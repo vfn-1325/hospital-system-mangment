@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Document extends Model
 {
@@ -11,6 +12,8 @@ class Document extends Model
      *
      * @var array
      */
+    use HasFactory;
+
     protected $fillable = [
         'patient_id','doctor_id','date','description','status','file'
     ];

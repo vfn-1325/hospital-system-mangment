@@ -1,20 +1,32 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Prescription;
-use Faker\Generator as Faker;
+use App\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Prescription::class, function (Faker $faker) {
+class PrescriptionFactory extends Factory
+{
+    protected $model = Prescription::class;
 
-    return [
-        'patient_id' => $faker->numberBetween(1,10),
-        'doctor_id' => $faker->numberBetween(1,10),
-        'blood_pressure' => $faker->numberBetween(80,200).'/'.$faker->numberBetween(80,200),
-        'diabetes' => $faker->sentence,
-        'symptoms' => $faker->sentence,
-        'diagnosis' => $faker->sentence,
-        'advice' => $faker->sentence,
-        'date' => $faker->date(),
-    ];
-});
+    public function definition()
+    {
+        return [
+            'patient_id' => User::where('type', 'patient')
+                ->inRandomOrder()
+                ->value('id'),
+            'doctor_id' => User::where('type', 'doctor')
+                ->inRandomOrder()
+                ->value('id'),
+            'blood_pressure' => $this->faker->numberBetween(80, 200)
+                . '/'
+                . $this->faker->numberBetween(80, 200),
+            'diabetes' => $this->faker->sentence,
+            'symptoms' => $this->faker->sentence,
+            'diagnosis' => $this->faker->sentence,
+            'advice' => $this->faker->sentence,
+            'date' => $this->faker->date(),
+        ];
+    }
+}

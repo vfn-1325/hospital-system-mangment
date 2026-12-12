@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class CaseHistory extends Model
 {
@@ -11,6 +12,8 @@ class CaseHistory extends Model
      *
      * @var array
      */
+    use HasFactory;
+    
     protected $fillable = [
         'patient_id','date','title','food_allergies','bleed_tendency','heart_disease','blood_pressure','diabetic','surgery','accident','family_medical_history','current_medication','female_pregnancy','breast_feeding','health_insurance','low_income','reference','others','status'
     ];

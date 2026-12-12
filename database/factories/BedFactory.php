@@ -1,15 +1,22 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Bed;
-use Faker\Generator as Faker;
+use App\Department;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Bed::class, function (Faker $faker) {
-    return [
-        'department_id' => $faker->numberBetween(1,10),
-        'code' => 'Bed'.$faker->numberBetween(1,10),
-        'status' => 'available',
-        'notes' => $faker->sentence,
-    ];
-});
+class BedFactory extends Factory
+{
+    protected $model = Bed::class;
+
+    public function definition()
+    {
+        return [
+            'department_id' => Department::inRandomOrder()->value('id'),
+            'code' => 'Bed' . $this->faker->unique()->numberBetween(1, 1000),
+            'status' => 'available',
+            'notes' => $this->faker->sentence,
+        ];
+    }
+}

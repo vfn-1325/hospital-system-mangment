@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Bed extends Model
 {
@@ -11,6 +12,8 @@ class Bed extends Model
      *
      * @var array
      */
+    use HasFactory;
+
     protected $fillable = [
         'department_id','code','status','notes'
     ];

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Finance extends Model
 {
@@ -11,6 +12,7 @@ class Finance extends Model
      *
      * @var array
      */
+    use HasFactory;
 
     protected $fillable = [
         'total_money'

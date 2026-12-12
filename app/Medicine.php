@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Medicine extends Model
 {
@@ -12,6 +13,8 @@ class Medicine extends Model
      *
      * @var array
      */
+    use HasFactory;
+
     protected $fillable = [
         'name','instruction','category_id','purchase_price','sale_price','quantity','company','expire_date'
     ];

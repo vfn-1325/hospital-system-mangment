@@ -17,7 +17,7 @@ class CreateMedicinesTable extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('instruction')->nullable();
-            $table->integer('category_id');
+            $table->unsignedBigInteger('category_id');
             $table->float('purchase_price');
             $table->float('sale_price');
             $table->integer('quantity');

@@ -3,9 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PaymentItem extends Model
 {
+    use HasFactory;
+    
     protected $fillable = [
         'code','name','price','type','commission','quantity'
     ];

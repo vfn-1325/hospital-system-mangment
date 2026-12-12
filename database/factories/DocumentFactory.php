@@ -1,16 +1,29 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Document;
-use Faker\Generator as Faker;
+use App\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(Document::class, function (Faker $faker) {
-    return [
-        'patient_id' => $faker->numberBetween(1,10),
-        'doctor_id' => $faker->numberBetween(1,10),
-        'date' => $faker->date(),
-        'description' => $faker->sentence,
-        'doc' => 'patients_documents/T34J3Irn2u0xNKbt5HSe1vYaYnbOBS84gpT9IBIt.txt',
-    ];
-});
+class DocumentFactory extends Factory
+{
+    protected $model = Document::class;
+
+    public function definition()
+    {
+        return [
+            'patient_id' => User::where('type', 'patient')
+                ->inRandomOrder()
+                ->value('id'),
+
+            'doctor_id' => User::where('type', 'doctor')
+                ->inRandomOrder()
+                ->value('id'),
+
+            'date' => $this->faker->date(),
+            'description' => $this->faker->sentence,
+            'doc' => 'patients_documents/T34J3Irn2u0xNKbt5HSe1vYaYnbOBS84gpT9IBIt.txt',
+        ];
+    }
+}

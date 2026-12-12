@@ -20,7 +20,7 @@ class CreateTimeSchedulesTable extends Migration
             $table->time('start_time');
             $table->time('end_time');
             $table->string('duration')->nullable();
-            $table->integer('user_id');
+            $table->unsignedBigInteger('user_id');
             $table->timestamps();
         });
     }

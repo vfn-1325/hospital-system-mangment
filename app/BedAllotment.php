@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class BedAllotment extends Model
 {
@@ -11,6 +12,8 @@ class BedAllotment extends Model
      *
      * @var array
      */
+    use HasFactory;
+
     protected $fillable = [
         'bed_id','patient_id','start_date','start_time','end_date','end_time','status'
     ];

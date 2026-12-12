@@ -1,13 +1,20 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\DayoffSchedule;
-use Faker\Generator as Faker;
+use App\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-$factory->define(DayoffSchedule::class, function (Faker $faker) {
-    return [
-        'user_id' => $faker->numberBetween(1,10),
-        'date' => $faker->date(),
-    ];
-});
+class DayoffScheduleFactory extends Factory
+{
+    protected $model = DayoffSchedule::class;
+
+    public function definition()
+    {
+        return [
+            'user_id' => User::inRandomOrder()->value('id'),
+            'date' => $this->faker->date(),
+        ];
+    }
+}
